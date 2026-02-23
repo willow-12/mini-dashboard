@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Dashboard</title>
+    <style>
+        body { font-family: Arial; background:#f0f2f5; margin:0; padding:20px; }
+        h1 { text-align:center; }
+        .container { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+        .widget { background:white; padding:20px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); width:250px; }
+        #clock { font-size:24px; text-align:center; }
+        #todoList input[type=text] { width:70%; padding:5px; }
+        #todoList button { padding:5px; }
+        #todoItems li { margin:5px 0; }
+        button { cursor:pointer; }
+    </style>
+</head>
+<body>
+
+<h1>Mini Dashboard</h1>
+<div class="container">
+
+    <!-- Clock Widget -->
+    <div class="widget">
+        <h2>Clock</h2>
+        <div id="clock"></div>
+    </div>
+
+    <!-- Calculator Widget -->
+    <div class="widget">
+        <h2>Calculator</h2>
+        <input type="text" id="display" disabled>
+        <br>
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('/')">/</button>
+        <br>
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('*')">*</button>
+        <br>
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('-')">-</button>
+        <br>
+        <button onclick="press('0')">0</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="press('+')">+</button>
+    </div>
+
+    <!-- To-Do Widget -->
+    <div class="widget" id="todoList">
+        <h2>To-Do List</h2>
+        <input type="text" id="todoInput" placeholder="Add new task">
+        <button onclick="addTodo()">Add</button>
+        <ul id="todoItems"></ul>
+    </div>
+
+</div>
+
+<script>
+    // Clock
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Calculator
+    function press(val) { document.getElementById("display").value += val; }
+    function calculate() {
+        try { document.getElementById("display").value = eval(document.getElementById("display").value); }
+        catch { alert("Invalid expression"); }
+    }
+    function clearDisplay() { document.getElementById("display").value = ""; }
+
+    // To-Do List
+    function addTodo() {
+        const input = document.getElementById('todoInput');
+        if(input.value.trim() === '') return;
+        const li = document.createElement('li');
+        li.innerText = input.value;
+        li.onclick = () => li.remove();
+        document.getElementById('todoItems').appendChild(li);
+        input.value = '';
+    }
+</script>
+
+</body>
+</html>
